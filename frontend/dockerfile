@@ -1,0 +1,15 @@
+FROM node:20
+
+WORKDIR /app
+
+# Chỉ copy package.json để cài đúng native binding cho Linux
+COPY package*.json ./
+
+RUN npm install --legacy-peer-deps
+
+# Sau khi cài xong mới copy source code
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host"]
